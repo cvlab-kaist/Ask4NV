@@ -42,10 +42,10 @@
 ## Citation
 
 ```bibtex
-@article{koo2026ask4nv,
-  title   = {Can Learning to Answer Spatial Questions Improve Novel-View Generation?},
-  author  = {Koo, Jahyeok and Yu, Hyeonseo and Jang, Seungho and Jung, Jaewoo and Kang, Jiwon and Cho, Seokju and Kim, Seungryong},
-  journal = {arXiv preprint arXiv:2610.20610},
-  year    = {2026}
+@inproceedings{koo2027ask4nv,
+  title     = {Can Learning to Answer Spatial Questions Improve Novel-View Generation?},
+  author    = {Koo, Jahyeok and Yu, Hyeonseo and Jang, Seungho and Jung, Jaewoo and Kang, Jiwon and Cho, Seokju and Kim, Seungryong},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
