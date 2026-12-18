@@ -1,5 +1,6 @@
 <div align="center">
   <h1>Can Learning to Answer Spatial Questions Improve Novel-View Generation?</h1>
+  <h3>ICLR 2027</h3>
 </div>
 
 <div align="center">
@@ -23,6 +24,10 @@
 </p>
 
 <br>
+
+## News
+
+- **[Dec 2026]** 🎉 Ask4NV is accepted to **ICLR 2027**!
 
 ## Abstract
 
