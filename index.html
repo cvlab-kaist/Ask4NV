@@ -584,14 +584,14 @@ footer p{font-size:.85em;color:var(--ink-soft)}
 <div class="container blog main" id="analysis">
   <h1>2. What does <em>3D language supervision improve</em> inside the generation transformer?</h1>
   <p class="text intent">The understanding objectives are losses on language: answering spatial questions and grounding objects. We ask whether they nonetheless change the <b>spatial representations the generation transformer builds for its VAE latent tokens</b>, measured by cross-view correspondence, which is never supervised during training.</p>
-  <div class="finding"><span>Finding 2</span>3D language supervision improves cross-view correspondence in VAE representations.</div>
-  <p class="text"><b>Lance-FT</b> is the same Lance checkpoint fine-tuned on novel-view generation only. In a two-view setting we take clean VAE tokens after attention at each layer, match every object token to its most similar token in the other view, and score with PCK@1/2/4. Layer 26 gives the strongest correspondence for both models, and Ask4NV <b>outperforms Lance-FT on both datasets at every threshold</b>. Correspondence in these VAE representations improves <b>without any direct correspondence supervision</b>: the benefit of 3D language understanding reaches the spatial representations used for generation.</p>
+  <div class="finding"><span>Finding 2</span>3D language supervision improves cross-view correspondence beyond ViT conditioning.</div>
+  <p class="text">We compare with two baselines initialized from the same Lance checkpoint and trained on novel-view generation only: <b>Lance-FT</b>, fine-tuned exclusively on novel-view generation, and <b>Lance-FT + ViT</b>, which uses the same ViT conditioning pathway and generation-side attention mask as Ask4NV but no 3D language understanding samples or objectives. In a two-view setting we take clean VAE tokens after attention at each layer, match every object token to its most similar token in the other view, and score with PCK@1/2/4 (correct within 1, 2, or 4 token-grid locations). Layer 26 gives the strongest correspondence, and Ask4NV <b>outperforms both baselines on both datasets at every threshold</b>. Although the understanding objectives supervise the understanding transformer, correspondence improves in the generation transformer's VAE representations <b>without any direct correspondence supervision</b>: the benefit of 3D language understanding reaches the spatial representations used for generation, beyond what ViT conditioning alone provides.</p>
 </div>
 <div class="container blog wide">
   <div class="figtitle">Cross-view correspondence by layer</div>
   <div class="card chartcard pckcard"><div class="pck-legend"><span><i style="background:#e5383b"></i>Ask4NV</span><span><i style="background:#8a8da0"></i>Lance-FT</span><span><i class="dash"></i>layer 26</span></div><div class="pck-row" id="pck-row"></div><p class="caption">Correspondence score of VAE-token matches between two views, at every transformer layer. <i class="sw" style="background:#e5383b"></i><b>Ask4NV</b>, <i class="sw" style="background:#8a8da0"></i><b>Lance-FT</b>.</p></div>
   <div class="figtitle">Cross-view correspondence at layer 26</div>
-  <div class="card tblcard"><div class="tbl"><table class="res big" id="tab-corr"></table></div></div>
+  <div class="card tblcard"><div class="tbl"><table class="res big" id="tab-corr"></table></div><p class="caption">PCK of VAE-token matches at layer 26, higher is better. <b>Bold</b>: best, <u>underline</u>: second.</p></div>
   <div class="figtitle">Attention-feature similarity maps at layer 26</div>
   <div class="card corrcard" id="corr-card">
     <div class="corr-scenes" id="corr-scenes"></div>
@@ -606,7 +606,7 @@ footer p{font-size:.85em;color:var(--ink-soft)}
   <h1>3. Does joint training make the generation features <em>encode more spatial information</em>?</h1>
   <p class="text intent">Correspondence tells us that tokens of the same 3D point look alike across views. We next ask whether the <b>VAE-token features used for generation</b> also carry more <b>geometric information about the scene</b>, measured by how well depth can be read out from them.</p>
   <div class="finding"><span>Finding 3</span>Joint training enriches spatial information in VAE-token features.</div>
-  <p class="text">We train a <b>linear depth probe on frozen layer-26 features</b>, the layer with the strongest cross-view correspondence, on the indoor benchmark NYUv2 and the outdoor benchmark KITTI. Besides Lance-FT we compare with <b>Lance-FT + ViT</b>, which uses the same ViT conditioning pathway and generation-side attention mask as Ask4NV but is trained on novel-view generation only. Ask4NV gives the <b>best depth probing on both benchmarks</b>. Compared with Lance-FT + ViT, joint training reduces AbsRel by <b>14% on NYUv2</b> (&minus;0.015) and <b>19% on KITTI</b> (&minus;0.023), a gain beyond ViT conditioning: 3D language supervision leads the VAE-token features to encode more spatial information.</p>
+  <p class="text">We train a <b>linear depth probe on frozen layer-26 features</b>, the layer with the strongest cross-view correspondence, on the indoor benchmark NYUv2 and the outdoor benchmark KITTI. We compare with the same two baselines, Lance-FT and Lance-FT + ViT. Ask4NV gives the <b>best depth probing on both benchmarks</b>. Compared with Lance-FT + ViT, joint training reduces AbsRel by <b>14% on NYUv2</b> (&minus;0.015) and <b>19% on KITTI</b> (&minus;0.023), a gain beyond ViT conditioning: 3D language supervision leads the VAE-token features to encode more spatial information.</p>
   <div class="figtitle">Linear depth probing on layer-26 VAE-token features</div>
   <div class="card tblcard"><div class="tbl"><table class="res big" id="tab-depth"></table></div><p class="caption">A linear probe trained on frozen layer-26 features. AbsRel, lower is better; &delta;&lt;1.25, higher is better. <b>Bold</b>: best, <u>underline</u>: second.</p></div>
 </div>
@@ -774,8 +774,8 @@ footer p{font-size:.85em;color:var(--ink-soft)}
      {m:"Bidirectional (Ours)",ours:1,v:["**14.939**","**0.355**","**0.313**","**0.158**","**3.11**","**0.120**","**0.349**"]}], {sep:[0,3]});
 
   table("tab-corr", [[{t:"Dataset",cls:"l"},{t:"Method",cls:"l"},{t:"PCK@1",cls:"sep"},{t:"PCK@2"},{t:"PCK@4"}]],
-    [{ds:"ScanNet",dsSpan:2,m:"Lance-FT",v:["30.30","42.03","58.22"]},{m:"Ask4NV (Ours)",ours:1,v:["**46.13**","**60.73**","**74.99**"]},
-     {ds:"ScanNet++",dsSpan:2,m:"Lance-FT",v:["33.34","44.31","60.28"]},{m:"Ask4NV (Ours)",ours:1,v:["**43.27**","**55.25**","**69.55**"]}], {sep:[0]});
+    [{ds:"ScanNet",dsSpan:3,m:"Lance-FT",v:["30.30","42.03","58.22"]},{m:"Lance-FT + ViT",v:["_38.77_","_54.93_","_72.09_"]},{m:"Ask4NV (Ours)",ours:1,v:["**46.13**","**60.73**","**74.99**"]},
+     {ds:"ScanNet++",dsSpan:3,m:"Lance-FT",v:["_33.34_","44.31","60.28"]},{m:"Lance-FT + ViT",v:["31.40","_44.91_","_63.87_"]},{m:"Ask4NV (Ours)",ours:1,v:["**43.27**","**55.25**","**69.55**"]}], {sep:[0]});
 
   table("tab-depth", [[{t:"Method",cls:"l",attr:'rowspan="2"'},{t:"NYUv2 (indoor)",cls:"grp sep",attr:'colspan="2"'},{t:"KITTI (outdoor)",cls:"grp sep",attr:'colspan="2"'}],
     [{t:"AbsRel ↓",cls:"sep"},{t:"δ&lt;1.25 ↑"},{t:"AbsRel ↓",cls:"sep"},{t:"δ&lt;1.25 ↑"}]],
