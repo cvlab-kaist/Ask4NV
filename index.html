@@ -691,7 +691,7 @@ footer p{font-size:.85em;color:var(--ink-soft)}
     t.innerHTML = h;
   }
   const H2 = [{t:"Dataset",cls:"l",attr:'rowspan="2"'},{t:"Method",cls:"l",attr:'rowspan="2"'},{t:"2D metrics",cls:"grp sep",attr:'colspan="3"'},{t:"3D metrics",cls:"grp sep",attr:'colspan="4"'}];
-  const H2b = [{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}];
+  const H2b = [{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> (°) ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}];
   const nvs = [
     {ds:"DL3DV",dsSpan:7,m:"CAT3D<sup>&dagger;</sup>",v:["12.662","0.287","0.489","0.777","15.59","1.674","0.446"]},
     {m:"Matrix3D",v:["_13.997_","_0.344_","_0.412_","0.351","4.80","0.691","_0.358_"]},
@@ -769,7 +769,7 @@ footer p{font-size:.85em;color:var(--ink-soft)}
     {m:"ScanNet · Ask4NV",ours:1,v:["**14.986**","**0.552**","**0.471**","**0.348**","_0.625_"]},
   ], {sep:[0,3]});
 
-  table("tab-att-unused", [[{t:"VAE attention",cls:"l"},{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}]],
+  table("tab-att-unused", [[{t:"VAE attention",cls:"l"},{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> (°) ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}]],
     [{m:"Unidirectional",v:["13.653","0.314","0.424","0.409","5.59","0.748","0.406"]},
      {m:"Bidirectional (Ours)",ours:1,v:["**14.939**","**0.355**","**0.313**","**0.158**","**3.11**","**0.120**","**0.349**"]}], {sep:[0,3]});
 
@@ -784,7 +784,7 @@ footer p{font-size:.85em;color:var(--ink-soft)}
      {m:"Ask4NV (Ours)",ours:1,v:["**0.093**","**0.933**","**0.101**","**0.902**"]}], {sep:[0,2]});
 
   // ---------- ablation tables (supplementary) ----------
-  const M7 = [{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}];
+  const M7 = [{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> (°) ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}];
   table("tab-abl-nvs", [[{t:"Dataset",cls:"l",attr:'rowspan="2"'},{t:"Joint",attr:'rowspan="2"'},{t:"Gen-ViT",attr:'rowspan="2"'},{t:"Und-VAE",attr:'rowspan="2"'},{t:"2D metrics",cls:"grp sep",attr:'colspan="3"'},{t:"3D metrics",cls:"grp sep",attr:'colspan="4"'}],M7], [
     {ds:"DL3DV",dsSpan:4,m:"",v:["N","N","N","13.291","0.297","0.432","_0.185_","_3.80_","_0.354_","_0.361_"]},
     {m:"",v:["N","Y","N","_13.878_","_0.321_","_0.384_","0.267","5.37","0.498","0.367"]},
