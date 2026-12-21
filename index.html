@@ -602,13 +602,13 @@ footer p{font-size:.85em;color:var(--ink-soft)}
     <p class="caption">For the query point (<span style="color:#e5383b;font-weight:700">red</span>) in the query view, the similarity of every location in the other view.</p>
   </div>
 </div>
-<div class="container blog main">
-  <h1>3. Does joint training make generated views <em>closer to the ground truth in a 3D-aware feature space</em>?</h1>
-  <p class="text intent">We ask whether joint training also brings the generated views closer to the ground truth in a <b>3D-aware representation space</b>: the feature space of an encoder trained for 3D language understanding, which encodes object identities, attributes, and spatial layout.</p>
-  <div class="finding"><span>Finding 3</span>Joint training improves similarity in a 3D-aware feature space.</div>
-  <p class="text">The encoder is the SigLIP vision encoder fine-tuned for 3D language understanding inside Video-3D-LLM. We extract features of the generated and ground-truth views at the same target viewpoint and report the <b>mean cosine similarity between spatially corresponding patches</b>. Ask4NV is <b>higher than the generation-only baseline on all four datasets</b>, so joint training produces views that are more closely aligned with the ground truth in the feature space of a 3D language understanding encoder.</p>
-  <div class="figtitle">Patch-wise feature similarity to the ground truth</div>
-  <div class="card tblcard"><div class="tbl"><table class="res big" id="tab-sim"></table></div><p class="caption">Generated vs. ground-truth views in the 3D-tuned SigLIP space of Video-3D-LLM. Mean cosine similarity, higher is better.</p></div>
+<div class="container blog main" id="depth">
+  <h1>3. Does joint training make the generation features <em>encode more spatial information</em>?</h1>
+  <p class="text intent">Correspondence tells us that tokens of the same 3D point look alike across views. We next ask whether the <b>VAE-token features used for generation</b> also carry more <b>geometric information about the scene</b>, measured by how well depth can be read out from them.</p>
+  <div class="finding"><span>Finding 3</span>Joint training enriches spatial information in VAE-token features.</div>
+  <p class="text">We train a <b>linear depth probe on frozen layer-26 features</b>, the layer with the strongest cross-view correspondence, on the indoor benchmark NYUv2 and the outdoor benchmark KITTI. Besides Lance-FT we compare with <b>Lance-FT + ViT</b>, which uses the same ViT conditioning pathway and generation-side attention mask as Ask4NV but is trained on novel-view generation only. Ask4NV gives the <b>best depth probing on both benchmarks</b>. Compared with Lance-FT + ViT, joint training reduces AbsRel by <b>14% on NYUv2</b> (&minus;0.015) and <b>19% on KITTI</b> (&minus;0.023), a gain beyond ViT conditioning: 3D language supervision leads the VAE-token features to encode more spatial information.</p>
+  <div class="figtitle">Linear depth probing on layer-26 VAE-token features</div>
+  <div class="card tblcard"><div class="tbl"><table class="res big" id="tab-depth"></table></div><p class="caption">A linear probe trained on frozen layer-26 features. AbsRel, lower is better; &delta;&lt;1.25, higher is better. <b>Bold</b>: best, <u>underline</u>: second.</p></div>
 </div>
 
 <!-- ============ Conclusion & BibTeX ============ -->
@@ -777,8 +777,11 @@ footer p{font-size:.85em;color:var(--ink-soft)}
     [{ds:"ScanNet",dsSpan:2,m:"Lance-FT",v:["30.30","42.03","58.22"]},{m:"Ask4NV (Ours)",ours:1,v:["**46.13**","**60.73**","**74.99**"]},
      {ds:"ScanNet++",dsSpan:2,m:"Lance-FT",v:["33.34","44.31","60.28"]},{m:"Ask4NV (Ours)",ours:1,v:["**43.27**","**55.25**","**69.55**"]}], {sep:[0]});
 
-  table("tab-sim", [[{t:"Method",cls:"l"},{t:"DL3DV",cls:"sep"},{t:"ScanNet"},{t:"Re10K"},{t:"ScanNet++"}]],
-    [{m:"Lance-FT",v:["0.512","0.498","0.580","0.514"]},{m:"Ask4NV (Ours)",ours:1,v:["**0.599**","**0.557**","**0.680**","**0.557**"]}], {sep:[0]});
+  table("tab-depth", [[{t:"Method",cls:"l",attr:'rowspan="2"'},{t:"NYUv2 (indoor)",cls:"grp sep",attr:'colspan="2"'},{t:"KITTI (outdoor)",cls:"grp sep",attr:'colspan="2"'}],
+    [{t:"AbsRel ↓",cls:"sep"},{t:"δ&lt;1.25 ↑"},{t:"AbsRel ↓",cls:"sep"},{t:"δ&lt;1.25 ↑"}]],
+    [{m:"Lance-FT",v:["0.118","0.871","0.152","0.799"]},
+     {m:"Lance-FT + ViT",v:["_0.108_","_0.895_","_0.124_","_0.851_"]},
+     {m:"Ask4NV (Ours)",ours:1,v:["**0.093**","**0.933**","**0.101**","**0.902**"]}], {sep:[0,2]});
 
   // ---------- ablation tables (supplementary) ----------
   const M7 = [{t:"PSNR ↑",cls:"sep"},{t:"SSIM ↑"},{t:"LPIPS ↓"},{t:"ATE ↓",cls:"sep"},{t:"RPE<sub>r</sub> ↓"},{t:"RPE<sub>t</sub> ↓"},{t:"MEt3R ↓"}];
